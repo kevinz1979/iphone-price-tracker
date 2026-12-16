@@ -36,6 +36,8 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+      - name: 等待發布檔案可用
+        run: sleep 30
       - name: 發布圖表
         uses: actions/deploy-pages@v4
       - name: 手機通知
