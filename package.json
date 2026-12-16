@@ -1,0 +1,1 @@
+{"name":"q3c-iphone-tracker","private":true,"type":"module","scripts":{"track":"node track.mjs"},"dependencies":{"playwright":"1.51.1"}}
