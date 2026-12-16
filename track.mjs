@@ -12,7 +12,7 @@ try {
   for(let i=0;i<1000 && stable<8;i++) {
     const count=await page.locator('div[currentpage="list"]').count();
     stable=count===last ? stable+1 : 0; last=count;
-    await page.mouse.wheel(0,5000);
+    await page.locator('div[currentpage="list"]').last().scrollIntoViewIfNeeded();
     await page.waitForTimeout(1800);
   }
   all=await page.locator('div[currentpage="list"]').evaluateAll(cards=>cards.map(card=>({name:card.querySelector('img')?.alt||'',text:card.innerText})));
