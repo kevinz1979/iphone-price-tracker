@@ -8,6 +8,13 @@ let all=[];
 try {
   await page.goto(url,{waitUntil:'domcontentloaded',timeout:60000});
   await page.locator('div[currentpage="list"]').first().waitFor({timeout:60000});
+  await page.getByText('型號',{exact:true}).click();
+  const models=page.getByText(/^\d+ Pro Max$/);
+  const modelCount=await models.count();
+  if(!modelCount) throw new Error('無法讀取 Pro Max 型號篩選選項');
+  for(let i=0;i<modelCount;i++) await models.nth(i).click();
+  await page.getByText('確認',{exact:true}).click();
+  await page.waitForTimeout(3000);
   let stable=0,last=0;
   for(let i=0;i<1000 && stable<8;i++) {
     const count=await page.locator('div[currentpage="list"]').count();
