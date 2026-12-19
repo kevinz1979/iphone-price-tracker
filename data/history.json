@@ -9419,7 +9419,7 @@
   },
   {
     "date": "2026-12-19",
-    "checkedAt": "2026-12-18T21:57:31.204Z",
+    "checkedAt": "2026-12-19T05:06:47.987Z",
     "source": "https://new.q3c.tw/mall/goods-list",
     "coverage": "清單已捲動至連續多次無新卡片；網站未提供可驗證的總數，完整性尚未確認。",
     "listings": [
@@ -9806,17 +9806,6 @@
         "condition": "8成新 S級",
         "description": "明顯使用痕跡",
         "store": "高雄夢時代",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
-        "model": "iPhone 17 Pro Max",
-        "capacity": 256,
-        "name": "iPhone 17 Pro Max 宇宙橙色 256G",
-        "id": "192932",
-        "price": 34150,
-        "condition": "8成新 S級",
-        "description": "明顯使用痕跡，有刮痕/磕碰/掉漆，右上及右下角中框有外掀",
-        "store": "高雄自由",
         "url": "https://new.q3c.tw/mall/goods-list"
       },
       {
@@ -11731,6 +11720,17 @@
         "condition": "95成新 B級",
         "description": "外觀輕微使用痕跡",
         "store": "苗栗",
+        "url": "https://new.q3c.tw/mall/goods-list"
+      },
+      {
+        "model": "iPhone 14 Pro Max",
+        "capacity": 256,
+        "name": "iPhone 14 Pro Max 太空黑 256G",
+        "id": "403796",
+        "price": 13500,
+        "condition": "95成新 B級",
+        "description": "些微使用痕跡 螢幕重要通知訊息",
+        "store": "台南新仁",
         "url": "https://new.q3c.tw/mall/goods-list"
       },
       {
