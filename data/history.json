@@ -12485,7 +12485,7 @@
   },
   {
     "date": "2026-12-20",
-    "checkedAt": "2026-12-19T21:16:02.556Z",
+    "checkedAt": "2026-12-20T04:56:45.267Z",
     "source": "https://new.q3c.tw/mall/goods-list",
     "coverage": "清單已捲動至連續多次無新卡片；網站未提供可驗證的總數，完整性尚未確認。",
     "listings": [
@@ -13372,17 +13372,6 @@
       {
         "model": "iPhone 15 Pro Max",
         "capacity": 512,
-        "name": "iPhone 15 Pro Max 黑色鈦 512G",
-        "id": "486401",
-        "price": 22950,
-        "condition": "95成新 S級",
-        "description": "外觀漂亮",
-        "store": "台南開山",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
-        "model": "iPhone 15 Pro Max",
-        "capacity": 512,
         "name": "iPhone 15 Pro Max 原色鈦 512G",
         "id": "554870",
         "price": 22950,
@@ -13411,6 +13400,17 @@
         "condition": "95成新 B級",
         "description": "些微使用痕跡",
         "store": "台南仁德",
+        "url": "https://new.q3c.tw/mall/goods-list"
+      },
+      {
+        "model": "iPhone 16 Pro Max",
+        "capacity": 256,
+        "name": "iPhone 16 Pro Max 白色鈦 256G",
+        "id": "941552",
+        "price": 22850,
+        "condition": "95成新 B級",
+        "description": "些微使用痕跡。",
+        "store": "高雄五甲",
         "url": "https://new.q3c.tw/mall/goods-list"
       },
       {
