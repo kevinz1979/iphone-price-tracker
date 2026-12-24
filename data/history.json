@@ -24122,7 +24122,7 @@
   },
   {
     "date": "2026-12-24",
-    "checkedAt": "2026-12-24T01:28:53.485Z",
+    "checkedAt": "2026-12-24T10:17:54.734Z",
     "source": "https://new.q3c.tw/mall/goods-list",
     "coverage": "清單已捲動至連續多次無新卡片；網站未提供可驗證的總數，完整性尚未確認。",
     "listings": [
@@ -24168,6 +24168,17 @@
         "condition": "99成新 S級",
         "description": "些些微細微痕跡",
         "store": "屏東屏東市",
+        "url": "https://new.q3c.tw/mall/goods-list"
+      },
+      {
+        "model": "iPhone 17 Pro Max",
+        "capacity": 256,
+        "name": "iPhone 17 Pro Max 銀色 256G",
+        "id": "326718",
+        "price": 36400,
+        "condition": "99成新 S級",
+        "description": "外觀漂亮",
+        "store": "雲林虎尾",
         "url": "https://new.q3c.tw/mall/goods-list"
       },
       {
@@ -24234,6 +24245,17 @@
         "condition": "95成新 S級",
         "description": "些微自然使用痕跡 循環次數329次",
         "store": "台中逢甲",
+        "url": "https://new.q3c.tw/mall/goods-list"
+      },
+      {
+        "model": "iPhone 17 Pro Max",
+        "capacity": 256,
+        "name": "iPhone 17 Pro Max 藏藍色 256G",
+        "id": "069328",
+        "price": 36050,
+        "condition": "95成新 S級",
+        "description": "些微使用痕跡",
+        "store": "高雄鳳山",
         "url": "https://new.q3c.tw/mall/goods-list"
       },
       {
@@ -24416,6 +24438,17 @@
         "model": "iPhone 17 Pro Max",
         "capacity": 256,
         "name": "iPhone 17 Pro Max 宇宙橙色 256G",
+        "id": "605350",
+        "price": 34700,
+        "condition": "9成新 S級",
+        "description": "自然輕微使用痕跡",
+        "store": "屏東屏東市",
+        "url": "https://new.q3c.tw/mall/goods-list"
+      },
+      {
+        "model": "iPhone 17 Pro Max",
+        "capacity": 256,
+        "name": "iPhone 17 Pro Max 宇宙橙色 256G",
         "id": "722968",
         "price": 34700,
         "condition": "9成新 S級",
@@ -24581,6 +24614,17 @@
         "model": "iPhone 16 Pro Max",
         "capacity": 256,
         "name": "iPhone 16 Pro Max 沙漠色鈦 256G",
+        "id": "016647",
+        "price": 28000,
+        "condition": "95成新 S級",
+        "description": "些微使用痕跡",
+        "store": "台南華西總部",
+        "url": "https://new.q3c.tw/mall/goods-list"
+      },
+      {
+        "model": "iPhone 16 Pro Max",
+        "capacity": 256,
+        "name": "iPhone 16 Pro Max 沙漠色鈦 256G",
         "id": "611142",
         "price": 26450,
         "condition": "95成新 S級",
@@ -24679,17 +24723,6 @@
       {
         "model": "iPhone 16 Pro Max",
         "capacity": 256,
-        "name": "iPhone 16 Pro Max 原色鈦 256G",
-        "id": "296725",
-        "price": 26100,
-        "condition": "9成新 S級",
-        "description": "外觀輕微使用痕跡 更換原廠電池",
-        "store": "台南中華",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
-        "model": "iPhone 16 Pro Max",
-        "capacity": 256,
         "name": "iPhone 16 Pro Max 沙漠色鈦 256G",
         "id": "193451",
         "price": 26100,
@@ -24751,17 +24784,6 @@
         "condition": "8成新 S級",
         "description": "外觀螢幕有明顯使用痕跡",
         "store": "台南育德",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
-        "model": "iPhone 16 Pro Max",
-        "capacity": 256,
-        "name": "iPhone 16 Pro Max 原色鈦 256G",
-        "id": "523647",
-        "price": 24950,
-        "condition": "95成新 A級",
-        "description": "些微使用痕跡",
-        "store": "台南華西總部",
         "url": "https://new.q3c.tw/mall/goods-list"
       },
       {
@@ -25284,17 +25306,6 @@
       {
         "model": "iPhone 15 Pro Max",
         "capacity": 256,
-        "name": "iPhone 15 Pro Max 白色鈦 256G",
-        "id": "852986",
-        "price": 20100,
-        "condition": "9成新 S級",
-        "description": "自然輕微使用痕跡",
-        "store": "台南育德",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
-        "model": "iPhone 15 Pro Max",
-        "capacity": 256,
         "name": "iPhone 15 Pro Max 黑色鈦 256G",
         "id": "835192",
         "price": 20100,
@@ -25702,6 +25713,17 @@
       {
         "model": "iPhone 15 Pro Max",
         "capacity": 256,
+        "name": "iPhone 15 Pro Max 藍色鈦 256G",
+        "id": "756626",
+        "price": 18050,
+        "condition": "8成新 A級",
+        "description": "自然輕微使用痕跡",
+        "store": "高雄三多",
+        "url": "https://new.q3c.tw/mall/goods-list"
+      },
+      {
+        "model": "iPhone 15 Pro Max",
+        "capacity": 256,
         "name": "iPhone 15 Pro Max 原色鈦 256G",
         "id": "994937",
         "price": 18050,
@@ -25829,17 +25851,6 @@
         "condition": "8成新 B級",
         "description": "外觀明顯使用痕跡 螢幕重要訊息",
         "store": "台中一中",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
-        "model": "iPhone 15 Pro Max",
-        "capacity": 256,
-        "name": "iPhone 15 Pro Max 黑色鈦 256G",
-        "id": "794998",
-        "price": 15950,
-        "condition": "8成新 B級",
-        "description": "明顯使用痕跡",
-        "store": "高雄五福",
         "url": "https://new.q3c.tw/mall/goods-list"
       },
       {
@@ -26063,14 +26074,14 @@
         "url": "https://new.q3c.tw/mall/goods-list"
       },
       {
-        "model": "iPhone 15 Pro Max",
+        "model": "iPhone 14 Pro Max",
         "capacity": 256,
-        "name": "iPhone 15 Pro Max 白色鈦 256G",
-        "id": "598776",
-        "price": 14850,
-        "condition": "95成新 C級",
-        "description": "外觀輕微使用痕跡 螢幕重要訊息、無NFC功能",
-        "store": "嘉義",
+        "name": "iPhone 14 Pro Max 深紫色 256G",
+        "id": "714254",
+        "price": 15000,
+        "condition": "8成新 A級",
+        "description": "外觀明顯使用痕跡",
+        "store": "台南新營",
         "url": "https://new.q3c.tw/mall/goods-list"
       },
       {
@@ -26109,17 +26120,6 @@
       {
         "model": "iPhone 14 Pro Max",
         "capacity": 256,
-        "name": "iPhone 14 Pro Max 深紫色 256G",
-        "id": "142433",
-        "price": 13500,
-        "condition": "95成新 B級",
-        "description": "些微使用痕跡，裝殼後幾乎不可見使用痕跡",
-        "store": "台中大連",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
-        "model": "iPhone 14 Pro Max",
-        "capacity": 256,
         "name": "iPhone 14 Pro Max 太空黑 256G",
         "id": "337887",
         "price": 13500,
@@ -26148,6 +26148,17 @@
         "condition": "95成新 B級",
         "description": "些微使用痕跡",
         "store": "彰化彰化",
+        "url": "https://new.q3c.tw/mall/goods-list"
+      },
+      {
+        "model": "iPhone 13 Pro Max",
+        "capacity": 256,
+        "name": "iPhone 13 Pro Max 天峰藍色 256G",
+        "id": "772306",
+        "price": 13400,
+        "condition": "95成新 S級",
+        "description": "外觀些微使用痕跡",
+        "store": "高雄五福",
         "url": "https://new.q3c.tw/mall/goods-list"
       },
       {
@@ -26212,7 +26223,7 @@
         "id": "208884",
         "price": 13200,
         "condition": "9成新 B級",
-        "description": "自然使用痕跡",
+        "description": "自然輕微使用痕跡",
         "store": "台南育德",
         "url": "https://new.q3c.tw/mall/goods-list"
       },
@@ -26492,17 +26503,6 @@
         "url": "https://new.q3c.tw/mall/goods-list"
       },
       {
-        "model": "iPhone 12 Pro Max",
-        "capacity": 256,
-        "name": "iPhone 12 Pro Max 藍色 256G",
-        "id": "741229",
-        "price": 11400,
-        "condition": "99成新 S級",
-        "description": "些微使用痕跡",
-        "store": "高雄小港",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
         "model": "iPhone 13 Pro Max",
         "capacity": 512,
         "name": "iPhone 13 Pro Max 松嶺青色 512G",
@@ -26514,17 +26514,6 @@
         "url": "https://new.q3c.tw/mall/goods-list"
       },
       {
-        "model": "iPhone 12 Pro Max",
-        "capacity": 512,
-        "name": "iPhone 12 Pro Max 黑色 512G",
-        "id": "230578",
-        "price": 11100,
-        "condition": "8成新 S級",
-        "description": "明顯使用痕跡",
-        "store": "台南中華",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
         "model": "iPhone 14 Pro Max",
         "capacity": 256,
         "name": "iPhone 14 Pro Max 太空黑 256G",
@@ -26533,39 +26522,6 @@
         "condition": "8成新 C級",
         "description": "明顯使用痕跡",
         "store": "台南仁德",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
-        "model": "iPhone 12 Pro Max",
-        "capacity": 512,
-        "name": "iPhone 12 Pro Max 銀色 512G",
-        "id": "825672",
-        "price": 10700,
-        "condition": "95成新 A級",
-        "description": "外觀自然使用痕跡",
-        "store": "屏東家樂福",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
-        "model": "iPhone 12 Pro Max",
-        "capacity": 256,
-        "name": "iPhone 12 Pro Max 銀色 256G",
-        "id": "312966",
-        "price": 10600,
-        "condition": "8成新 S級",
-        "description": "明顯使用痕跡，有刮痕。",
-        "store": "高雄鳳山",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
-        "model": "iPhone 12 Pro Max",
-        "capacity": 256,
-        "name": "iPhone 12 Pro Max 銀色 256G",
-        "id": "163474",
-        "price": 10600,
-        "condition": "8成新 S級",
-        "description": "明顯使用痕跡",
-        "store": "高雄新楠",
         "url": "https://new.q3c.tw/mall/goods-list"
       },
       {
@@ -26643,28 +26599,6 @@
         "condition": "95成新 B級",
         "description": "些微使用痕跡、相機重要訊息",
         "store": "高雄中華三",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
-        "model": "iPhone 12 Pro Max",
-        "capacity": 256,
-        "name": "iPhone 12 Pro Max 藍色 256G",
-        "id": "144176",
-        "price": 10200,
-        "condition": "95成新 A級",
-        "description": "外觀輕微使用痕跡",
-        "store": "台南華西總部",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
-        "model": "iPhone 12 Pro Max",
-        "capacity": 256,
-        "name": "iPhone 12 Pro Max 藍色 256G",
-        "id": "256455",
-        "price": 10200,
-        "condition": "95成新 A級",
-        "description": "些微使用痕跡",
-        "store": "台中逢甲",
         "url": "https://new.q3c.tw/mall/goods-list"
       },
       {
@@ -26767,50 +26701,6 @@
         "url": "https://new.q3c.tw/mall/goods-list"
       },
       {
-        "model": "iPhone 12 Pro Max",
-        "capacity": 256,
-        "name": "iPhone 12 Pro Max 金色 256G",
-        "id": "005025",
-        "price": 9900,
-        "condition": "9成新 A級",
-        "description": "自然輕微使用痕跡",
-        "store": "彰化彰化",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
-        "model": "iPhone 12 Pro Max",
-        "capacity": 256,
-        "name": "iPhone 12 Pro Max 藍色 256G",
-        "id": "539672",
-        "price": 9900,
-        "condition": "9成新 A級",
-        "description": "輕微使用痕跡",
-        "store": "彰化員林",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
-        "model": "iPhone 12 Pro Max",
-        "capacity": 256,
-        "name": "iPhone 12 Pro Max 藍色 256G",
-        "id": "323176",
-        "price": 9900,
-        "condition": "9成新 A級",
-        "description": "自然輕微使用痕跡",
-        "store": "台南中正",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
-        "model": "iPhone 12 Pro Max",
-        "capacity": 256,
-        "name": "iPhone 12 Pro Max 藍色 256G",
-        "id": "080130",
-        "price": 9900,
-        "condition": "9成新 A級",
-        "description": "外觀使用痕跡",
-        "store": "台南安和",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
         "model": "iPhone 13 Pro Max",
         "capacity": 256,
         "name": "iPhone 13 Pro Max 石墨色 256G",
@@ -26830,50 +26720,6 @@
         "condition": "8成新 B級",
         "description": "明顯使用痕跡、螢幕重要訊息",
         "store": "高雄三多",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
-        "model": "iPhone 12 Pro Max",
-        "capacity": 256,
-        "name": "iPhone 12 Pro Max 黑色 256G",
-        "id": "696956",
-        "price": 9600,
-        "condition": "8成新 A級",
-        "description": "明顯使用痕跡",
-        "store": "台南東平凱旋",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
-        "model": "iPhone 12 Pro Max",
-        "capacity": 256,
-        "name": "iPhone 12 Pro Max 藍色 256G",
-        "id": "176623",
-        "price": 8100,
-        "condition": "95成新 B級",
-        "description": "些微使用痕跡",
-        "store": "南投家福",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
-        "model": "iPhone 12 Pro Max",
-        "capacity": 256,
-        "name": "iPhone 12 Pro Max 金色 256G",
-        "id": "064399",
-        "price": 8100,
-        "condition": "95成新 B級",
-        "description": "外觀些微使用痕跡",
-        "store": "嘉義",
-        "url": "https://new.q3c.tw/mall/goods-list"
-      },
-      {
-        "model": "iPhone 12 Pro Max",
-        "capacity": 256,
-        "name": "iPhone 12 Pro Max 藍色 256G",
-        "id": "584461",
-        "price": 7500,
-        "condition": "8成新 B級",
-        "description": "自然輕微使用痕跡 螢幕重要訊息",
-        "store": "彰化彰化",
         "url": "https://new.q3c.tw/mall/goods-list"
       }
     ]
