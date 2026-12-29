@@ -1,8 +1,542 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>iPhone Pro Max 價格追蹤</title><style>body{font:16px system-ui,sans-serif;background:#f4f7fb;color:#18304b;margin:auto;max-width:1100px;padding:20px}h1{font-size:1.7rem}section{background:white;padding:18px;border-radius:12px;margin:16px 0;overflow:auto}select{padding:8px;font-size:1rem}.chart-scroll{overflow-x:auto;overscroll-behavior-x:contain;border:1px solid #d9e2ef;border-radius:10px;background:#fff}.chart-area{position:relative;height:520px;min-width:760px}select{max-width:100%;margin:6px 12px 6px 0}.chart-hint{color:#55677b;font-size:.95rem}@media(max-width:600px){body{padding:12px}section{padding:14px}.chart-area{height:460px}}table{border-collapse:collapse;width:100%;min-width:700px}th,td{border-bottom:1px solid #ddd;text-align:left;padding:9px}small{color:#55677b}.warning{color:#994d00}</style><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script></head><body><h1>iPhone Pro Max 價格追蹤</h1><p>Q小二商城各世代 256G / 512G 二手機</p><section><p id="status">載入中…</p><p class="warning">清單以捲動載入，網站未提供可驗證總數；價格為已讀取商品的最低價，可能不完整。成色及功能狀況不同，請在購買前查證。</p><label>期間：<select id="period"><option value="30">近 30 天</option><option value="3m">近 3 個月</option><option value="all">全部期間</option></select></label><label>容量：<select id="capacity"><option value="256">256G</option><option value="512">512G</option></select></label><label>世代：<select id="model"><option value="">全部世代</option></select></label><p class="chart-hint">圖表顯示每日最後一次查詢的最低觀察價。手機可左右滑動查看；點選圖例可隱藏或顯示該世代。</p><div class="chart-scroll" role="region" aria-label="價格走勢圖，可左右滑動" tabindex="0"><div class="chart-area"><canvas id="chart" role="img" aria-label="各世代 iPhone Pro Max 每日最低觀察價格走勢"></canvas></div></div></section><section><h2>各世代最低觀察價比較</h2><p>以最近一次查詢結果比較；缺少價格表示本次未讀到，不代表沒有庫存。不同成色與功能狀況不宜直接比較。</p><table><thead><tr><th>Pro Max 世代</th><th>256G</th><th>512G</th></tr></thead><tbody id="comparison"></tbody></table></section><section><h2>最近一次查詢的商品</h2><p><a href="https://new.q3c.tw/mall/goods-list">前往 Q小二商城</a>，可用商品編號查找。</p><table><thead><tr><th>型號</th><th>價格</th><th>成色</th><th>說明</th><th>門市</th><th>編號</th></tr></thead><tbody id="rows"></tbody></table></section><script>
-let history=[],chart;const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function filteredHistory(period, today){if(period==='all')return history;const [year,month,day]=today.split('-').map(Number);let cutoff;if(period==='30'){const d=new Date(Date.UTC(year,month-1,day-29));cutoff=d.toISOString().slice(0,10)}else{const target=new Date(Date.UTC(year,month-4,1));const lastDay=new Date(Date.UTC(target.getUTCFullYear(),target.getUTCMonth()+1,0)).getUTCDate();target.setUTCDate(Math.min(day,lastDay));cutoff=target.toISOString().slice(0,10)}return history.filter(x=>x.date>=cutoff&&x.date<=today)}
-function render(){const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),period=document.querySelector('#period').value,chartHistory=filteredHistory(period,today),cap=Number(document.querySelector('#capacity').value), dates=chartHistory.map(x=>x.date);const models=[...new Set(history.flatMap(x=>x.listings.filter(p=>p.capacity===cap).map(p=>p.model)))].sort((a,b)=>Number(a.match(/\d+/)[0])-Number(b.match(/\d+/)[0]));const colors=['#1763c6','#e56d20','#168265','#b74376','#7455aa','#c79819','#555'];const modelSelect=document.querySelector('#model'),selected=modelSelect.value;modelSelect.innerHTML='<option value="">全部世代</option>'+models.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');modelSelect.value=models.includes(selected)?selected:'';const visibleModels=modelSelect.value?models.filter(m=>m===modelSelect.value):models;document.querySelector('.chart-area').style.width=`max(100%, ${Math.max(760,dates.length*55+180)}px)`;const datasets=visibleModels.map((m,i)=>({label:m,data:chartHistory.map(day=>{let p=day.listings.filter(x=>x.model===m&&x.capacity===cap).map(x=>x.price);return p.length?Math.min(...p):null}),borderColor:colors[i%colors.length],spanGaps:false,tension:.2}));if(chart)chart.destroy();chart=new Chart(document.querySelector('#chart'),{type:'line',data:{labels:dates,datasets},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{boxWidth:18,font:{size:13}}}},scales:{x:{ticks:{autoSkip:true,maxRotation:45}},y:{title:{display:true,text:'最低觀察價格（NT$）'},ticks:{callback:value=>'NT$ '+value.toLocaleString('zh-TW')}}}}});let last=history.at(-1);document.querySelector('#status').textContent=last?`最近查詢：${new Date(last.checkedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'})}（台北時間）；共 ${last.listings.length} 筆目標商品。`:'尚無資料，請先執行 GitHub Actions。';const latestModels=[...new Set((last?.listings||[]).map(p=>p.model))].sort((a,b)=>Number(b.match(/\d+/)[0])-Number(a.match(/\d+/)[0]));document.querySelector('#comparison').innerHTML=latestModels.map(m=>`<tr><td>${esc(m)}</td>${[256,512].map(c=>{const x=(last?.listings||[]).filter(p=>p.model===m&&p.capacity===c);return `<td>${x.length?'NT$ '+Math.min(...x.map(p=>p.price)).toLocaleString():'—'}</td>`}).join('')}</tr>`).join('');document.querySelector('#rows').innerHTML=(last?.listings||[]).filter(p=>p.capacity===cap).sort((a,b)=>a.price-b.price).map(p=>`<tr><td>${esc(p.name)}</td><td>NT$ ${p.price.toLocaleString()}</td><td>${esc(p.condition)}</td><td>${esc(p.description)}</td><td>${esc(p.store)}</td><td>${esc(p.id)}</td></tr>`).join('')}
-document.querySelector('#period').onchange=render;document.querySelector('#capacity').onchange=render;document.querySelector('#model').onchange=render;fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(h=>{history=h;render()}).catch(()=>document.querySelector('#status').textContent='尚未取得資料；請確認 Actions 已成功執行及 Pages 已啟用。');
-</script></body></html>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iPhone Pro Max 價格追蹤</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #18304b;
+      --muted: #55677b;
+      --border: #d9e2ef;
+      --primary: #1763c6;
+      --warn: #994d00;
+      --up: #b42318;
+      --down: #067647;
+      --flat: #55677b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font: 16px/1.5 system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: auto;
+      max-width: 1180px;
+      padding: 20px;
+    }
+    h1 { font-size: 1.7rem; margin: 0 0 6px; }
+    h2 { font-size: 1.25rem; margin: 0 0 10px; }
+    h3 { font-size: 1.05rem; margin: 0; }
+    .subtitle { margin: 0 0 16px; color: var(--muted); }
+    section {
+      background: var(--card);
+      padding: 18px;
+      border-radius: 12px;
+      margin: 16px 0;
+      box-shadow: 0 1px 3px rgba(24, 48, 75, 0.06);
+      overflow: hidden;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      margin: 12px 0;
+    }
+    .controls label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+    select {
+      padding: 7px 10px;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      max-width: 100%;
+    }
+    .warning { color: var(--warn); font-size: 0.92rem; margin: 8px 0; }
+    .hint { color: var(--muted); font-size: 0.9rem; margin: 6px 0 12px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+    .kpi-card {
+      background: #f8fafd;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi-label { font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+    .kpi-value { font-size: 1.35rem; font-weight: 700; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .delta-down { color: var(--down); font-weight: 600; }
+    .delta-up { color: var(--up); font-weight: 600; }
+    .delta-flat { color: var(--flat); }
+    .chart-scroll {
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      padding: 8px;
+    }
+    .chart-area {
+      position: relative;
+      height: 440px;
+      width: 100%;
+    }
+    .gen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .gen-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fcfdff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .gen-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .gen-price {
+      font-size: 1.28rem;
+      font-weight: 700;
+      text-align: right;
+    }
+    .gen-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .gen-chart {
+      position: relative;
+      height: 170px;
+      width: 100%;
+    }
+    .gen-card details {
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+    .gen-card summary {
+      cursor: pointer;
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      user-select: none;
+    }
+    .table-wrap { overflow-x: auto; margin-top: 8px; }
+    table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 0.9rem; }
+    th, td { border-bottom: 1px solid #e5eaf1; text-align: left; padding: 8px; vertical-align: top; }
+    th { background: #f8fafd; font-weight: 600; white-space: nowrap; }
+    .mini-table { min-width: 480px; font-size: 0.84rem; }
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      section { padding: 14px; }
+      .chart-area { height: 340px; }
+      .gen-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <h1>iPhone Pro Max 價格追蹤</h1>
+  <p class="subtitle">Q小二商城各世代 256G / 512G 二手機</p>
 
+  <section>
+    <p id="status">載入中…</p>
+    <p class="warning">清單以捲動載入，網站未提供可驗證總數；價格為已讀取商品的最低價，可能不完整。成色及功能狀況不同，請在購買前查證。</p>
+    <div class="controls">
+      <label>期間：
+        <select id="period">
+          <option value="30">近 30 天</option>
+          <option value="3m">近 3 個月</option>
+          <option value="all">全部期間</option>
+        </select>
+      </label>
+      <label>容量：
+        <select id="capacity">
+          <option value="256">256G</option>
+          <option value="512">512G</option>
+        </select>
+      </label>
+      <label>總覽世代：
+        <select id="model">
+          <option value="">全部世代</option>
+        </select>
+      </label>
+    </div>
 
+    <div class="kpi-grid" id="kpis"></div>
+
+    <p class="hint">圖表顯示每日最後一次查詢的最低觀察價。點選或滑過資料點可查看當日筆數、最低價成色與門市；點選圖例可隱藏或顯示該世代。</p>
+    <div class="chart-scroll" role="region" aria-label="價格走勢圖" tabindex="0">
+      <div class="chart-area" id="main-chart-area">
+        <canvas id="chart" role="img" aria-label="各世代 iPhone Pro Max 每日最低觀察價格走勢"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="gen-section-title">各世代獨立走勢區塊</h2>
+    <p class="hint">依目前選取的容量與期間，將每個世代分開顯示。每張圖表皆使用獨立 Y 軸縮放，方便觀察單一世代的漲跌趨勢；展開明細即可只看該世代商品。</p>
+    <div class="gen-grid" id="gen-grid"></div>
+  </section>
+
+  <section>
+    <h2>各世代最低觀察價比較</h2>
+    <p class="hint">以最近一次查詢結果比較；缺少價格表示本次未讀到，不代表沒有庫存。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Pro Max 世代</th><th>256G</th><th>512G</th></tr></thead>
+        <tbody id="comparison"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>最近一次查詢的所有商品</h2>
+    <p class="hint"><a href="https://new.q3c.tw/mall/goods-list">前往 Q小二商城</a>，可用商品編號查找。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>型號</th><th>價格</th><th>成色</th><th>說明</th><th>門市</th><th>編號</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <script>
+    let history = [];
+    let mainChart = null;
+    let genCharts = [];
+
+    const COLORS = ['#1763c6', '#e56d20', '#168265', '#b74376', '#7455aa', '#c79819', '#4f5d75', '#0e7490'];
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
+    const modelNum = m => Number((m.match(/\d+/) || [0])[0]);
+
+    function filteredHistory(period, today) {
+      if (period === 'all') return history;
+      const [year, month, day] = today.split('-').map(Number);
+      let cutoff;
+      if (period === '30') {
+        cutoff = new Date(Date.UTC(year, month - 1, day - 29)).toISOString().slice(0, 10);
+      } else {
+        const target = new Date(Date.UTC(year, month - 4, 1));
+        const lastDay = new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)).getUTCDate();
+        target.setUTCDate(Math.min(day, lastDay));
+        cutoff = target.toISOString().slice(0, 10);
+      }
+      return history.filter(x => x.date >= cutoff && x.date <= today);
+    }
+
+    function dayStat(day, model, cap) {
+      const items = day.listings.filter(x => x.model === model && x.capacity === cap);
+      if (!items.length) return null;
+      const cheapest = items.reduce((a, b) => a.price <= b.price ? a : b);
+      return { price: cheapest.price, count: items.length, condition: cheapest.condition, store: cheapest.store, id: cheapest.id };
+    }
+
+    function formatDelta(current, prev) {
+      if (current == null || prev == null) return '<span class="delta-flat">無前日資料</span>';
+      const diff = current - prev;
+      if (diff === 0) return '<span class="delta-flat">較前日持平</span>';
+      if (diff < 0) return `<span class="delta-down">▼ NT$ ${Math.abs(diff).toLocaleString('zh-TW')}</span>`;
+      return `<span class="delta-up">▲ NT$ ${diff.toLocaleString('zh-TW')}</span>`;
+    }
+
+    function renderKpis(cap, chartHistory, visibleModels) {
+      const latest = history.at(-1);
+      const prev = history.length >= 2 ? history.at(-2) : null;
+      if (!latest) {
+        document.querySelector('#kpis').innerHTML = '';
+        return;
+      }
+
+      const scopeModels = new Set(visibleModels);
+      const latestItems = latest.listings.filter(p => p.capacity === cap && scopeModels.has(p.model));
+      const latestMin = latestItems.length ? Math.min(...latestItems.map(p => p.price)) : null;
+
+      const prevItems = prev ? prev.listings.filter(p => p.capacity === cap && scopeModels.has(p.model)) : [];
+      const prevMin = prevItems.length ? Math.min(...prevItems.map(p => p.price)) : null;
+
+      const periodPrices = chartHistory.flatMap(d =>
+        d.listings.filter(p => p.capacity === cap && scopeModels.has(p.model)).map(p => p.price)
+      );
+      const periodMin = periodPrices.length ? Math.min(...periodPrices) : null;
+      const periodMax = periodPrices.length ? Math.max(...periodPrices) : null;
+
+      const scopeLabel = visibleModels.length === 1 ? visibleModels[0] : `${cap}G 全部世代`;
+      document.querySelector('#kpis').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">最新最低價（${esc(scopeLabel)}）</div>
+          <div class="kpi-value">${latestMin != null ? 'NT$ ' + latestMin.toLocaleString('zh-TW') : '—'}</div>
+          <div class="kpi-sub">${formatDelta(latestMin, prevMin)}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">期間最低觀察價</div>
+          <div class="kpi-value">${periodMin != null ? 'NT$ ' + periodMin.toLocaleString('zh-TW') : '—'}</div>
+          <div class="kpi-sub">共 ${chartHistory.length} 天紀錄</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">期間最高觀察價</div>
+          <div class="kpi-value">${periodMax != null ? 'NT$ ' + periodMax.toLocaleString('zh-TW') : '—'}</div>
+          <div class="kpi-sub">價差 ${periodMin != null && periodMax != null ? 'NT$ ' + (periodMax - periodMin).toLocaleString('zh-TW') : '—'}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">最新商品數（${cap}G）</div>
+          <div class="kpi-value">${latestItems.length} 筆</div>
+          <div class="kpi-sub">涵蓋 ${visibleModels.length} 個世代</div>
+        </div>
+      `;
+    }
+
+    function renderGenerationBlocks(cap, chartHistory, modelsDesc, colorMap) {
+      genCharts.forEach(c => c.destroy());
+      genCharts = [];
+
+      document.querySelector('#gen-section-title').textContent = `各世代獨立走勢區塊（${cap}G）`;
+      const dates = chartHistory.map(x => x.date);
+      const last = history.at(-1);
+      const prev = history.length >= 2 ? history.at(-2) : null;
+      const grid = document.querySelector('#gen-grid');
+
+      if (!modelsDesc.length) {
+        grid.innerHTML = '<p class="hint">此容量目前沒有可顯示的世代資料。</p>';
+        return;
+      }
+
+      grid.innerHTML = modelsDesc.map((m, idx) => {
+        const latestItems = (last?.listings || []).filter(p => p.model === m && p.capacity === cap).sort((a, b) => a.price - b.price);
+        const latestStat = last ? dayStat(last, m, cap) : null;
+        const prevStat = prev ? dayStat(prev, m, cap) : null;
+        const periodStats = chartHistory.map(d => dayStat(d, m, cap));
+        const validPrices = periodStats.filter(Boolean).map(s => s.price);
+        const minP = validPrices.length ? Math.min(...validPrices) : null;
+        const maxP = validPrices.length ? Math.max(...validPrices) : null;
+
+        const rowsHtml = latestItems.length
+          ? latestItems.map(p => `<tr><td>NT$ ${p.price.toLocaleString('zh-TW')}</td><td>${esc(p.condition)}</td><td>${esc(p.store)}</td><td>${esc(p.id)}</td></tr>`).join('')
+          : '<tr><td colspan="4">本次查詢未讀到此世代商品</td></tr>';
+
+        return `
+          <div class="gen-card">
+            <div class="gen-head">
+              <div>
+                <h3>${esc(m)} · ${cap}G</h3>
+                <div class="gen-meta">
+                  <span>最新 ${latestItems.length} 筆</span>
+                  <span>${formatDelta(latestStat?.price ?? null, prevStat?.price ?? null)}</span>
+                </div>
+              </div>
+              <div class="gen-price">${latestStat ? 'NT$ ' + latestStat.price.toLocaleString('zh-TW') : '—'}</div>
+            </div>
+            <div class="gen-meta">
+              <span>期間低點：${minP != null ? 'NT$ ' + minP.toLocaleString('zh-TW') : '—'}</span>
+              <span>期間高點：${maxP != null ? 'NT$ ' + maxP.toLocaleString('zh-TW') : '—'}</span>
+            </div>
+            <div class="gen-chart">
+              <canvas id="gen-chart-${idx}" role="img" aria-label="${esc(m)} ${cap}G 價格走勢"></canvas>
+            </div>
+            <details>
+              <summary>查看此世代商品明細（${latestItems.length} 筆）</summary>
+              <div class="table-wrap">
+                <table class="mini-table">
+                  <thead><tr><th>價格</th><th>成色</th><th>門市</th><th>編號</th></tr></thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        `;
+      }).join('');
+
+      modelsDesc.forEach((m, idx) => {
+        const stats = chartHistory.map(d => dayStat(d, m, cap));
+        const color = colorMap.get(m) || COLORS[idx % COLORS.length];
+        const ctx = document.querySelector(`#gen-chart-${idx}`);
+        const c = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: dates,
+            datasets: [{
+              label: m,
+              data: stats.map(s => s ? s.price : null),
+              borderColor: color,
+              backgroundColor: color + '1a',
+              fill: true,
+              spanGaps: false,
+              tension: 0.25,
+              pointRadius: dates.length <= 30 ? 3 : 2,
+              pointHoverRadius: 5
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctxItem => {
+                    const s = stats[ctxItem.dataIndex];
+                    if (!s) return ' 無資料';
+                    const extra = [s.condition, s.store].filter(Boolean).join(' / ');
+                    return ` NT$ ${s.price.toLocaleString('zh-TW')}（共 ${s.count} 筆${extra ? '｜' + extra : ''}）`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: { ticks: { autoSkip: true, maxTicksLimit: 6, font: { size: 11 } } },
+              y: {
+                grace: '12%',
+                ticks: {
+                  maxTicksLimit: 5,
+                  font: { size: 11 },
+                  callback: v => 'NT$ ' + Number(v).toLocaleString('zh-TW')
+                }
+              }
+            }
+          }
+        });
+        genCharts.push(c);
+      });
+    }
+
+    function render() {
+      const today = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(new Date());
+      const period = document.querySelector('#period').value;
+      const chartHistory = filteredHistory(period, today);
+      const cap = Number(document.querySelector('#capacity').value);
+      const dates = chartHistory.map(x => x.date);
+
+      const modelsAsc = [...new Set(history.flatMap(x => x.listings.filter(p => p.capacity === cap).map(p => p.model)))]
+        .sort((a, b) => modelNum(a) - modelNum(b));
+      const modelsDesc = [...modelsAsc].reverse();
+
+      const colorMap = new Map(modelsAsc.map((m, i) => [m, COLORS[i % COLORS.length]]));
+
+      const modelSelect = document.querySelector('#model');
+      const selected = modelSelect.value;
+      modelSelect.innerHTML = '<option value="">全部世代</option>' +
+        modelsDesc.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+      modelSelect.value = modelsAsc.includes(selected) ? selected : '';
+      const visibleModels = modelSelect.value ? [modelSelect.value] : modelsAsc;
+
+      renderKpis(cap, chartHistory, visibleModels);
+
+      // 資料天數少時自適應寬度，不必強迫手機橫向捲動
+      const area = document.querySelector('#main-chart-area');
+      area.style.width = dates.length > 20 ? `max(100%, ${dates.length * 46 + 120}px)` : '100%';
+
+      const statsByModel = new Map(
+        visibleModels.map(m => [m, chartHistory.map(d => dayStat(d, m, cap))])
+      );
+
+      const datasets = visibleModels.map(m => {
+        const stats = statsByModel.get(m);
+        return {
+          label: m,
+          data: stats.map(s => s ? s.price : null),
+          borderColor: colorMap.get(m),
+          backgroundColor: colorMap.get(m),
+          borderWidth: 2.2,
+          spanGaps: false,
+          tension: 0.2,
+          pointRadius: dates.length <= 30 ? 3 : 2,
+          pointHoverRadius: 6
+        };
+      });
+
+      if (mainChart) mainChart.destroy();
+      mainChart = new Chart(document.querySelector('#chart'), {
+        type: 'line',
+        data: { labels: dates, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { labels: { boxWidth: 16, font: { size: 13 } } },
+            tooltip: {
+              callbacks: {
+                label: ctxItem => {
+                  const m = ctxItem.dataset.label;
+                  const s = statsByModel.get(m)?.[ctxItem.dataIndex];
+                  if (!s) return ` ${m}：無資料`;
+                  const extra = [s.condition, s.store].filter(Boolean).join(' / ');
+                  return ` ${m}：NT$ ${s.price.toLocaleString('zh-TW')}（${s.count} 筆${extra ? '｜' + extra : ''}）`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { ticks: { autoSkip: true, maxRotation: 45 } },
+            y: {
+              grace: '5%',
+              title: { display: true, text: '最低觀察價格（NT$）' },
+              ticks: { callback: v => 'NT$ ' + Number(v).toLocaleString('zh-TW') }
+            }
+          }
+        }
+      });
+
+      renderGenerationBlocks(cap, chartHistory, modelsDesc, colorMap);
+
+      const last = history.at(-1);
+      document.querySelector('#status').textContent = last
+        ? `最近查詢：${new Date(last.checkedAt).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei' })}（台北時間）；共 ${last.listings.length} 筆目標商品。`
+        : '尚無資料，請先執行 GitHub Actions。';
+
+      const latestModels = [...new Set((last?.listings || []).map(p => p.model))]
+        .sort((a, b) => modelNum(b) - modelNum(a));
+      document.querySelector('#comparison').innerHTML = latestModels.map(m =>
+        `<tr><td>${esc(m)}</td>${[256, 512].map(c => {
+          const x = (last?.listings || []).filter(p => p.model === m && p.capacity === c);
+          return `<td>${x.length ? 'NT$ ' + Math.min(...x.map(p => p.price)).toLocaleString('zh-TW') + ` <small>(${x.length})</small>` : '—'}</td>`;
+        }).join('')}</tr>`
+      ).join('');
+
+      document.querySelector('#rows').innerHTML = (last?.listings || [])
+        .filter(p => p.capacity === cap)
+        .sort((a, b) => a.price - b.price)
+        .map(p => `<tr><td>${esc(p.name)}</td><td>NT$ ${p.price.toLocaleString('zh-TW')}</td><td>${esc(p.condition)}</td><td>${esc(p.description)}</td><td>${esc(p.store)}</td><td>${esc(p.id)}</td></tr>`)
+        .join('');
+    }
+
+    document.querySelector('#period').onchange = render;
+    document.querySelector('#capacity').onchange = render;
+    document.querySelector('#model').onchange = render;
+
+    fetch('data.json', { cache: 'no-store' })
+      .then(r => { if (!r.ok) throw Error(r.status); return r.json(); })
+      .then(h => { history = h; render(); })
+      .catch(() => {
+        document.querySelector('#status').textContent = '尚未取得資料；請確認 Actions 已成功執行及 Pages 已啟用。';
+      });
+  </script>
+</body>
+</html>

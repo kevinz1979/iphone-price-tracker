@@ -21,8 +21,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - name: 快取 Playwright 瀏覽器
+        uses: actions/cache@v4
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package.json', 'package-lock.json') }}
       - run: npm install
-      - run: npx playwright install --with-deps chromium
+      - name: 安裝 Playwright Chromium
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - name: 安裝 Playwright 系統相依套件
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
       - name: 查詢商城並產生報告
         id: track
         run: npm run track
@@ -31,7 +43,11 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data docs/data.json
-          git diff --cached --quiet || (git commit -m '更新價格紀錄' && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m '更新價格紀錄'
+            git pull --rebase origin "${{ github.ref_name }}"
+            git push
+          fi
       - name: 上傳圖表
         uses: actions/upload-pages-artifact@v3
         with:
